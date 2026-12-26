@@ -3,10 +3,11 @@
   "site_tagline": "Textbooks, Teaching Tools & Interactive Web Apps for Health and Human Performance",
   "domain": "susanwilbanks.com",
   "email": "swilbank@samford.edu",
-  "form_endpoint": "",
+  "form_endpoint": "https://formsubmit.co/ajax/swilbank@samford.edu",
   "buy_me_a_coffee_slug": "susanwilbanks",
   "author": {
     "name": "Susan Wilbanks, PhD",
+    "headshot": "assets/img/susan-wilbanks.jpg",
     "role": "Assistant Professor of Kinesiology",
     "institution": "Department of Kinesiology, Samford University",
     "location": "Birmingham, Alabama",

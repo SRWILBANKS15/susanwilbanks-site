@@ -131,18 +131,28 @@
       const formData = new FormData(form);
 
       if (endpoint) {
-        if (statusEl) statusEl.textContent = "Sending...";
+        if (statusEl) {
+          statusEl.style.color = "#46575F";
+          statusEl.textContent = "Sending...";
+        }
         try {
+          const payload = { _subject: subject, _template: "table", _captcha: "false" };
+          for (const [k, v] of formData.entries()) {
+            payload[k] = v;
+          }
           const resp = await fetch(endpoint, {
             method: "POST",
-            body: formData,
-            headers: { Accept: "application/json" },
+            body: JSON.stringify(payload),
+            headers: {
+              "Content-Type": "application/json",
+              Accept: "application/json",
+            },
           });
           if (resp.ok) {
             form.reset();
             if (statusEl) {
               statusEl.style.color = "#1B5E42";
-              statusEl.textContent = "Thank you — your message has been sent.";
+              statusEl.textContent = "Thank you — your message has been sent!";
             }
             return;
           }

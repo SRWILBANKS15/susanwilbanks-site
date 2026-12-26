@@ -281,6 +281,45 @@ p { margin: 0 0 1rem; color: var(--ink-secondary); }
   box-shadow: var(--shadow-md);
 }
 
+.hero-author-row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.author-avatar {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: 50% 34%;
+  border: 2px solid var(--border-subtle);
+  flex-shrink: 0;
+}
+
+.about-hero-grid {
+  display: grid;
+  grid-template-columns: 165px 1fr;
+  gap: 2rem;
+  align-items: center;
+}
+
+.about-portrait {
+  width: 165px;
+  height: 205px;
+  border-radius: var(--radius-md);
+  object-fit: cover;
+  object-position: 50% 32%;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-md);
+}
+
+@media (max-width: 720px) {
+  .about-hero-grid { grid-template-columns: 1fr; gap: 1.25rem; }
+  .about-portrait { width: 130px; height: 160px; }
+}
+
 .hero-stats {
   display: grid;
   grid-template-columns: repeat(3, 1fr);

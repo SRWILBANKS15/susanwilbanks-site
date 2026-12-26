@@ -213,6 +213,13 @@ def build_home(site: dict[str, Any], books: list[dict[str, Any]]) -> str:
     apps_html = "\n".join(render_app_card(a, "") for a in site["web_apps"])
     bmc_url = f"https://buymeacoffee.com/{site['buy_me_a_coffee_slug']}"
 
+    headshot = site["author"].get("headshot", "")
+    avatar_html = (
+        f'<img class="author-avatar" src="{esc(headshot)}" alt="{esc(site["author"]["name"])}">'
+        if headshot
+        else ""
+    )
+
     body = f"""
     <section class="hero">
       <div class="container hero-grid">
@@ -226,8 +233,13 @@ def build_home(site: dict[str, Any], books: list[dict[str, Any]]) -> str:
           </div>
         </div>
         <div class="hero-card">
-          <span class="badge badge-live">Companion Resources Live</span>
-          <h3 style="margin-top:0.85rem;">Built for students &amp; adopting faculty</h3>
+          <div class="hero-author-row">
+            {avatar_html}
+            <div>
+              <strong style="display:block;font-family:var(--font-serif);font-size:1.15rem;color:var(--ink-primary);">{esc(site['author']['name'])}</strong>
+              <span style="font-size:0.84rem;color:var(--ink-muted);">{esc(site['author']['role'])} &middot; Samford University</span>
+            </div>
+          </div>
           <p style="font-size:0.94rem;">Every textbook includes a searchable glossary, structured table of contents, errata log, and verification-gated Instructor Guides &amp; Answer Keys.</p>
           <div class="hero-stats">
             <div>
@@ -527,6 +539,7 @@ def build_book_detail(site: dict[str, Any], book: dict[str, Any]) -> str:
         <div class="form-card">
           <h3>Request Instructor Guide / Adoption Inquiry</h3>
           <form data-smart-form data-endpoint="{esc(endpoint)}" data-fallback-email="{esc(email)}" data-subject="Instructor Guide Request: {esc(book['short_title'])}">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
             <input type="hidden" name="Book" value="{esc(book['title'])}">
             <input type="hidden" name="Request Type" value="Faculty Adoption / Instructor Guide">
             <div class="form-row">
@@ -572,6 +585,7 @@ def build_book_detail(site: dict[str, Any], book: dict[str, Any]) -> str:
           <h3>Report an Error or Suggest an Improvement</h3>
           <p style="font-size:0.92rem;">Readers who notice a typo, calculation discrepancy, or question about a cited study are warmly encouraged to report it here.</p>
           <form data-smart-form data-endpoint="{esc(endpoint)}" data-fallback-email="{esc(email)}" data-subject="Errata / Reader Feedback: {esc(book['short_title'])}">
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
             <input type="hidden" name="Book" value="{esc(book['title'])}">
             <input type="hidden" name="Request Type" value="Errata / Feedback">
             <div class="form-row">
@@ -689,12 +703,22 @@ def build_about_page(site: dict[str, Any]) -> str:
     email = site["email"]
     bmc_url = f"https://buymeacoffee.com/{site['buy_me_a_coffee_slug']}"
 
+    headshot = author.get("headshot", "")
+    portrait_html = (
+        f'<img class="about-portrait" src="../{esc(headshot)}" alt="{esc(author["name"])}">'
+        if headshot
+        else ""
+    )
+
     body = f"""
     <section class="hero" style="padding:3rem 0;">
-      <div class="container">
-        <span class="eyebrow">About the Author</span>
-        <h1>{esc(author['name'])}</h1>
-        <p class="hero-lead" style="margin-bottom:0;">{esc(author['role'])} &middot; {esc(author['institution'])} ({esc(author['location'])})</p>
+      <div class="container about-hero-grid">
+        {portrait_html}
+        <div>
+          <span class="eyebrow">About the Author</span>
+          <h1>{esc(author['name'])}</h1>
+          <p class="hero-lead" style="margin-bottom:0;">{esc(author['role'])} &middot; {esc(author['institution'])} ({esc(author['location'])})</p>
+        </div>
       </div>
     </section>
 
@@ -715,6 +739,7 @@ def build_about_page(site: dict[str, Any]) -> str:
             <h3>Get in Touch</h3>
             <p style="font-size:0.92rem;">For textbook adoption questions, speaking or collaboration inquiries, or feedback on web apps, send a message below or email <a href="mailto:{esc(email)}">{esc(email)}</a>.</p>
             <form data-smart-form data-endpoint="{esc(endpoint)}" data-fallback-email="{esc(email)}" data-subject="Contact Inquiry via susanwilbanks.com">
+              <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
               <div class="form-group">
                 <label for="c-name">Name</label>
                 <input id="c-name" name="Name" type="text" required>
