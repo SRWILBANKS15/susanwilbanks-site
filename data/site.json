@@ -1,0 +1,86 @@
+{
+  "site_title": "Susan Wilbanks, PhD",
+  "site_tagline": "Textbooks, Teaching Tools & Interactive Web Apps for Health and Human Performance",
+  "domain": "susanwilbanks.com",
+  "email": "swilbank@samford.edu",
+  "form_endpoint": "",
+  "buy_me_a_coffee_slug": "susanwilbanks",
+  "author": {
+    "name": "Susan Wilbanks, PhD",
+    "role": "Assistant Professor of Kinesiology",
+    "institution": "Department of Kinesiology, Samford University",
+    "location": "Birmingham, Alabama",
+    "hero_summary": "Educator, rehabilitation researcher, and author building clear, evidence-based textbooks and practical web tools that connect exercise science and scientific inquiry with clinical practice.",
+    "bio_paragraphs": [
+      "Susan Wilbanks, PhD, teaches in the Department of Kinesiology at Samford University in Homewood/Birmingham, Alabama. She leads undergraduate courses that connect science with practice, including Foundations of Scientific Inquiry, Exercise as Medicine, and Disability and Participation. Her classes emphasize clear reasoning, evidence use, and practical application in health and rehabilitation settings.",
+      "Her current teaching and learning research examines how content delivery styles and active engagement with materials using AI affect student learning. She also mentors student research teams, building skills in question formulation, data collection, and interpretation.",
+      "Dr. Wilbanks's rehabilitation research focuses on patient-centered outcomes and participation. Ongoing work explores expectations of functional recovery versus return to work after injury, and the role of exercise in improving pain, confidence, and activity engagement. Additionally, she is exploring the physical manifestations of anxiety as treatment targets. She aims to translate findings into clear tools for clinicians and students, with attention to safety, feasibility, and communication."
+    ],
+    "statement_of_faith": "As a Christian educator, Dr. Wilbanks seeks to reflect Christ in her teaching, scholarship, and service. She affirms the dignity of every person made in the image of God, values honest inquiry, and pursues excellence with humility and care. In community with students and colleagues, she strives to cultivate curiosity, integrity, and a posture of service that extends beyond the classroom into the professions and communities her graduates will lead."
+  },
+  "web_apps": [
+    {
+      "id": "exam-converter",
+      "name": "Exam Converter",
+      "audience": "For Faculty",
+      "category": "faculty",
+      "badge": "LMS Utility",
+      "summary": "Quickly turn exams written in a Word document with automatic number formatting into ready-to-import LMS packages.",
+      "details": "Write out your exam in a Word document as you normally would, copy-paste into the converter, and click \"extract questions.\" Pick your LMS and the formatted import file downloads automatically. Supports multiple choice, multiple answer, and fill-in-the-blank items.",
+      "url": "https://word-doc-to-lms-import-exam-converter-604171672808.us-west1.run.app",
+      "cta": "Launch Exam Converter",
+      "tags": ["Canvas", "Blackboard", "Brightspace", "Moodle", "QTI"],
+      "has_lms_guide": true
+    },
+    {
+      "id": "review-maker",
+      "name": "Review Maker for Students",
+      "audience": "For Students",
+      "category": "students",
+      "badge": "Study Tool",
+      "summary": "Generate targeted practice quizzes and active-recall review sessions from your course notes and study materials.",
+      "details": "Built to help students move beyond passive rereading by turning study guides and lecture concepts into structured practice questions with immediate self-testing.",
+      "url": "https://review-quiz-generator-1058511380035.us-west1.run.app",
+      "cta": "Launch Review Maker",
+      "tags": ["Active Recall", "Practice Quizzes", "Exam Prep"],
+      "has_lms_guide": false
+    }
+  ],
+  "lms_import_guides": [
+    {
+      "lms": "Canvas",
+      "steps": [
+        "Download the QTI .zip file from the Exam Converter.",
+        "In your Canvas course, go to Settings → Import Course Content.",
+        "Choose Content Type: QTI .zip file, upload the downloaded package, and select or create a target Question Bank (for Classic Quizzes) or import into a New Quizzes Item Bank.",
+        "Verify imported items, point values, and answer keys before publishing."
+      ],
+      "reference_url": "https://community.canvaslms.com/t5/Instructor-Guide/How-do-I-import-questions-from-a-QTI-package-into-an-item-bank/ta-p/966",
+      "reference_label": "Canvas Guide: Importing QTI into New Quizzes Item Banks"
+    },
+    {
+      "lms": "Blackboard",
+      "steps": [
+        "Export the Blackboard-formatted file from the Exam Converter.",
+        "In Blackboard Ultra (or Original), open your Test or Question Bank and choose Upload Questions / Import Package.",
+        "Select the downloaded file, set default point values, and review each imported question."
+      ]
+    },
+    {
+      "lms": "Brightspace (D2L)",
+      "steps": [
+        "Export the Brightspace-compatible CSV or QTI package from the Exam Converter.",
+        "Navigate to Course Admin → Quizzes → Question Library → Import → Upload a File.",
+        "Review the preview of extracted items and click Import All."
+      ]
+    },
+    {
+      "lms": "Moodle",
+      "steps": [
+        "Export the Moodle-compatible file (GIFT / Aiken / XML) from the Exam Converter.",
+        "Open Question Bank → Import in your Moodle course, select the matching format, and upload the file.",
+        "Confirm question formatting and answer keys before adding questions to a quiz."
+      ]
+    }
+  ]
+}
